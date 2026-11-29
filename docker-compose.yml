@@ -1,0 +1,14 @@
+services:
+  ai-dashboard:
+    build: .
+    container_name: ai-usage-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      # Optional: uncomment if running on the same machine as Codex CLI
+      # - ~/.codex/sessions:/root/.codex/sessions:ro
+    environment:
+      - PORT=3000
+      - DATA_DIR=/app/data
